@@ -18,6 +18,7 @@ THUMB_SIZE = 900  # longest edge of the preview, in pixels
 
 def main():
     items = []
+    THUMBS.mkdir(exist_ok=True)
     files = sorted(
         (p for p in PHOTOS.rglob("*") if p.suffix.lower() in EXTS),
         key=lambda p: p.stat().st_mtime,
