@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>摄影作品</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <header>
+    <h1 id="site-title">摄影作品</h1>
+    <p id="site-subtitle"></p>
+    <nav id="albums" aria-label="相册"></nav>
+  </header>
+
+  <main id="gallery" aria-live="polite"></main>
+  <p id="empty" hidden>还没有照片。把照片放进 <code>photos</code> 文件夹就会出现在这里。</p>
+
+  <footer id="site-footer"></footer>
+
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="照片查看" hidden>
+    <button class="lb-close" aria-label="关闭">×</button>
+    <button class="lb-prev" aria-label="上一张">‹</button>
+    <figure>
+      <img id="lb-img" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-next" aria-label="下一张">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
