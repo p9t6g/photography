@@ -1,5 +1,5 @@
-# 每次上传照片后自动：生成预览图 + 发布网站到 GitHub Pages
-name: 发布网站
+# On every push: build preview images and publish the site to GitHub Pages
+name: Publish site
 
 on:
   push:
@@ -28,7 +28,7 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow
       - run: python scripts/build.py
-      - name: 整理要发布的文件
+      - name: Collect site files
         run: |
           mkdir _site
           cp -r index.html style.css script.js config.js photos.json photos thumbs _site/

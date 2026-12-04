@@ -10,6 +10,12 @@
     all = await (await fetch("photos.json", { cache: "no-cache" })).json();
   } catch (e) { all = []; }
 
+  // Random order on every visit (Fisher-Yates shuffle)
+  for (let i = all.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [all[i], all[j]] = [all[j], all[i]];
+  }
+
   const gallery = $("#gallery");
   let shown = [];
   const rowHeight = () => (window.innerWidth < 600 ? 160 : 280);
@@ -25,7 +31,7 @@
       tile.style.width = rowHeight() * ratio + "px";
       tile.style.flexGrow = ratio;
       tile.style.aspectRatio = `${p.w} / ${p.h}`;
-      tile.setAttribute("aria-label", p.title || "照片");
+      tile.setAttribute("aria-label", p.title || "Photo");
       const img = new Image();
       img.loading = "lazy";
       img.decoding = "async";
@@ -44,7 +50,7 @@
     const nav = $("#albums");
     ["", ...albums].forEach((a) => {
       const b = document.createElement("button");
-      b.textContent = a || "全部";
+      b.textContent = a || "All";
       if (!a) b.classList.add("active");
       b.onclick = () => {
         nav.querySelectorAll("button").forEach((x) => x.classList.remove("active"));

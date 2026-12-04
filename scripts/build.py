@@ -1,7 +1,7 @@
 """Scan the photos/ folder, make small preview images, and write photos.json.
 
 Usage: python scripts/build.py
-Sub-folders inside photos/ become albums (e.g. photos/风光/xxx.jpg -> album "风光").
+Sub-folders inside photos/ become albums (e.g. photos/Landscape/xxx.jpg -> album "Landscape").
 """
 import json
 import re
@@ -14,6 +14,7 @@ PHOTOS = ROOT / "photos"
 THUMBS = ROOT / "thumbs"
 OUT = ROOT / "photos.json"
 EXTS = {".jpg", ".jpeg", ".png", ".webp"}
+CAMERA_NAME = re.compile(r"^(\d{8}-)?_?(DSC|IMG|P)?_?\d+(-\d+)*$", re.I)
 THUMB_SIZE = 900  # longest edge of the preview, in pixels
 
 
@@ -32,10 +33,11 @@ def shot_date(path):
 
 
 def title_of(stem):
-    """Show a title only when the file has a real name (e.g. 星轨.jpg), not a camera number like DSC_0096."""
-    if re.search(r"[^\x00-\x7f]", stem):
-        return stem.replace("_", " ")
-    return ""
+    """Use the file name as the title (Star-Trails.jpg -> "Star Trails"),
+    but hide camera numbers like DSC_0096, _DSC6361, 20231015-P1076034-2."""
+    if CAMERA_NAME.match(stem):
+        return ""
+    return re.sub(r"[_-]+", " ", stem).strip()
 
 
 def main():

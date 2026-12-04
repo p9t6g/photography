@@ -1,6 +1,6 @@
-// 在这里改网站上显示的文字
+// Edit the text shown on the site here
 window.SITE = {
-  title: "Peter 的摄影作品",
-  subtitle: "光影记录",
-  footer: "© Peter · 保留所有权利",
+  title: "Peter's Photography",
+  subtitle: "Moments in light",
+  footer: "© Peter · All rights reserved",
 };
