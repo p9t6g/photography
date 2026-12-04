@@ -25,7 +25,7 @@
       tile.style.width = rowHeight() * ratio + "px";
       tile.style.flexGrow = ratio;
       tile.style.aspectRatio = `${p.w} / ${p.h}`;
-      tile.setAttribute("aria-label", p.title);
+      tile.setAttribute("aria-label", p.title || "照片");
       const img = new Image();
       img.loading = "lazy";
       img.decoding = "async";
@@ -66,7 +66,7 @@
     full.onload = () => { if (shown[cur] === p) lbImg.src = p.src; };
     full.src = p.src;
     lbImg.alt = p.title;
-    lbCap.textContent = `${p.title}  ·  ${cur + 1} / ${shown.length}`;
+    lbCap.textContent = (p.title ? `${p.title}  ·  ` : "") + `${cur + 1} / ${shown.length}`;
   }
   function open(i) { lb.hidden = false; document.body.style.overflow = "hidden"; show(i); }
   function close() { lb.hidden = true; document.body.style.overflow = ""; lbImg.src = ""; }
