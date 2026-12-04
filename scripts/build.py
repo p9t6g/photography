@@ -14,7 +14,7 @@ PHOTOS = ROOT / "photos"
 THUMBS = ROOT / "thumbs"
 OUT = ROOT / "photos.json"
 EXTS = {".jpg", ".jpeg", ".png", ".webp"}
-CAMERA_NAME = re.compile(r"^(\d{8}-)?_?(DSC|IMG|P)?_?\d+(-\d+)*$", re.I)
+CAMERA_NAME = re.compile(r"^(\d{8}-)?_?(DSC|IMG|P)?_?\d+(-(\d+|pano|hdr|edit))*$", re.I)
 THUMB_SIZE = 900  # longest edge of the preview, in pixels
 
 
@@ -58,7 +58,9 @@ def main():
                 if not thumb.exists() or thumb.stat().st_mtime < src.stat().st_mtime:
                     thumb.parent.mkdir(parents=True, exist_ok=True)
                     t = im.convert("RGB")
-                    t.thumbnail((THUMB_SIZE, THUMB_SIZE))
+                    # panoramas get a wider preview so they stay sharp across the page
+                    size = 2400 if max(w, h) / min(w, h) > 2 else THUMB_SIZE
+                    t.thumbnail((size, size))
                     t.save(thumb, "JPEG", quality=82, optimize=True, progressive=True)
         except Exception as e:  # skip broken files instead of failing the site
             print(f"skip {rel}: {e}")
