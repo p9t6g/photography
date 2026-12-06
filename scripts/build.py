@@ -57,11 +57,14 @@ def main():
                 w, h = im.size
                 if not thumb.exists() or thumb.stat().st_mtime < src.stat().st_mtime:
                     thumb.parent.mkdir(parents=True, exist_ok=True)
+                    icc = im.info.get("icc_profile")  # keep the colour profile (e.g. Display P3)
                     t = im.convert("RGB")
                     # panoramas get a wider preview so they stay sharp across the page
                     size = 2400 if max(w, h) / min(w, h) > 2 else THUMB_SIZE
                     t.thumbnail((size, size))
-                    t.save(thumb, "JPEG", quality=82, optimize=True, progressive=True)
+                    # 4:4:4 colour and a profile, so previews match the full-size photo
+                    t.save(thumb, "JPEG", quality=88, subsampling=0, optimize=True,
+                           progressive=True, icc_profile=icc)
         except Exception as e:  # skip broken files instead of failing the site
             print(f"skip {rel}: {e}")
             continue
